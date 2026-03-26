@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Dashboard de Reembolsos</title>
+    <meta name="description" content="Dashboard de reembolsos - Elaborado por Alejandro Andrade Noa">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="css/nalika-icon.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .dashboard-card {
+            background: #152036;
+            border-radius: 12px;
+            padding: 20px;
+            color: #fff;
+            height: 100%;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        .dashboard-card h6 {
+            font-size: 13px;
+            text-transform: uppercase;
+            color: #b7c0cd;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card h3 {
+            font-size: 28px;
+            margin: 0;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .panel-box {
+            background: #152036;
+            border-radius: 12px;
+            padding: 20px;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+            margin-bottom: 24px;
+        }
+
+        .panel-box h5 {
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .table thead th {
+            color: #cfd8e3;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            color: #fff;
+            border-color: rgba(255,255,255,0.08);
+            white-space: nowrap;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .chart-box {
+            height: 350px;
+        }
+
+        .breadcomb-ctn h2,
+        .breadcomb-ctn p {
+            color: #fff;
+        }
+
+        .mini-navbar .all-content-wrapper {
+            margin-left: 90px;
+        }
+
+        .all-content-wrapper {
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="left-sidebar-pro">
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><img class="main-logo" src="img/logo/logo.png" alt="Logo" /></a>
+                <strong><img src="img/logo/logo.png" alt="Logo pequeño" /></strong>
+            </div>
+
+            <div class="nalika-profile">
+                <div class="profile-dtl">
+                    <a href="#"><img src="img/notification/4.svg" alt="Perfil" /></a>
+                    <h2>Alejandro <span class="min-dtn">Andrade Noa</span></h2>
+                </div>
+            </div>
+
+            <div class="left-custom-menu-adp-wrap comment-scrollbar">
+                <nav class="sidebar-nav left-sidebar-menu-pro">
+                    <ul class="metismenu" id="menu1">
+                        <li class="active">
+                            <a href="index.html">
+                                <i class="bi bi-speedometer2 icon-wrap"></i>
+                                <span class="mini-click-non">Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tabla-panel">
+                                <i class="bi bi-table icon-wrap"></i>
+                                <span class="mini-click-non">Detalle</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#graficos-panel">
+                                <i class="bi bi-bar-chart icon-wrap"></i>
+                                <span class="mini-click-non">Gráficos</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </nav>
+    </div>
+
+    <div class="all-content-wrapper">
+        <div class="header-advance-area">
+            <div class="breadcome-area">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="breadcome-list">
+                                <div class="row align-items-center">
+                                    <div class="col-md-8">
+                                        <div class="breadcomb-wp">
+                                            <div class="breadcomb-icon">
+                                                <i class="icon nalika-home"></i>
+                                            </div>
+                                            <div class="breadcomb-ctn">
+                                                <h2>Dashboard de Reembolsos - Realizado por Alejandro Andrade Noa</h2>
+                                                <p>Visualización basada en archivo CSV</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                        <button class="btn btn-outline-light" onclick="location.reload()">
+                                            <i class="bi bi-arrow-clockwise"></i> Recargar datos
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-admin container-fluid mt-4">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="dashboard-card">
+                        <h6>Total monto pagado</h6>
+                        <h3 id="kpi-total-monto">S/ 0.00</h3>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="dashboard-card">
+                        <h6>Total solicitudes</h6>
+                        <h3 id="kpi-total-solicitudes">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="dashboard-card">
+                        <h6>Total asegurados</h6>
+                        <h3 id="kpi-total-asegurados">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="dashboard-card">
+                        <h6>Promedio por solicitud</h6>
+                        <h3 id="kpi-promedio">S/ 0.00</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4" id="graficos-panel">
+                <div class="col-lg-8">
+                    <div class="panel-box">
+                        <h5>Monto pagado por región</h5>
+                        <div class="chart-box">
+                            <canvas id="chart-region"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="panel-box">
+                        <h5>Solicitudes por situación</h5>
+                        <div class="chart-box">
+                            <canvas id="chart-situacion"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" id="tabla-panel">
+                <div class="col-12">
+                    <div class="panel-box">
+                        <h5>Detalle de reembolsos</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Periodo</th>
+                                        <th>Región</th>
+                                        <th>Sede</th>
+                                        <th>Tipo de Atención</th>
+                                        <th>Medio de Solicitud</th>
+                                        <th>Solicitante</th>
+                                        <th>Situación</th>
+                                        <th>N° Asegurados</th>
+                                        <th>Solicitudes</th>
+                                        <th>Monto pagado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-reembolsos-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-copyright-area mt-4">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="footer-copy-right text-center">
+                            <p>Dashboard realizado por Alejandro Andrade Noa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="js/dashboard-csv.js"></script>
+</body>
+
+</html>
